@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="css/style.min.css?v=1017"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
+    <link rel="stylesheet" href="css/style.min.css?v=1018"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
 
     <!-- 技名ポップ用の8bit風フォント(Press Start 2P、SIL OFL。2026-10-03に手書き風Permanent Markerから変更)。
          ゲームに同梱し(assets/fonts/)、ネット環境に左右されず表示する。canvasで使うため先読みしておく -->
@@ -144,7 +144,7 @@
     <button id="optionBtn" class="text-btn" onclick="openOption()" disabled>OPTION</button>
     <button class="howto-btn howto-corner" onclick="openHowTo()">HOW<br>TO</button>
     <div class="title-copyright">©BORN MAGAZINE 2026</div>
-    <div class="title-version">ver. 1.1.7</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
+    <div class="title-version">ver. 1.1.8</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
 </div>
 
 <!-- デッキ編成シーン: 21枚固定・内訳自由 -->
@@ -460,6 +460,7 @@
 <!-- FIN画面: エンドロール終了後、真っ黒な画面の中央にFIN.を表示し、10秒後にフェードアウトしてタイトルへ戻る -->
 <div id="sceneFin" class="scene">
     <div id="finText">FIN.</div>
+    <button id="finSiteBtn" onclick="openExtLinkConfirm()">OFFICIAL SITE &#9654;</button>
 </div>
 
 <!-- サブストーリーバトル(EXTRA BATTLE)勝利後のエピローグ末尾に出す、FIN.と同じ演出の簡易版終了画面 -->
@@ -642,6 +643,10 @@
                 <span class="option-label">ONLINE TERMS</span>
                 <button onclick="openOnlineTerms(false)">VIEW</button>
             </div>
+            <div class="option-row" id="optionSiteRow">
+                <span class="option-label">OFFICIAL SITE</span>
+                <button onclick="openExtLinkConfirm()">OPEN</button>
+            </div>
             <div class="option-row" id="optionResetRow">
                 <span class="option-label">SAVE DATA</span>
                 <button id="resetProgressBtn" onclick="openResetConfirm()">RESET</button>
@@ -768,6 +773,14 @@
     <div class="confirm-btns">
         <button onclick="onlineNameConfirmCancel()">CANCEL</button>
         <button onclick="onlineNameConfirmOk()" class="confirm-ok">OK</button>
+    </div>
+</div>
+<!-- 公式サイト(外部)へ移動する前の確認(OPTIONとFIN.画面から使う)。2026-12-12 -->
+<div id="extLinkConfirmPanel" class="confirm-panel confirm-panel-standalone">
+    <p class="confirm-text">公式サイトを開きます。<br>外部のサイトに移動しますが、<br>よろしいですか？</p>
+    <div class="confirm-btns">
+        <button onclick="closeExtLinkConfirm()">CANCEL</button>
+        <button onclick="doOpenExtLink()" class="confirm-ok">OK</button>
     </div>
 </div>
 <div id="subStorySkipConfirmPanel" class="confirm-panel confirm-panel-standalone">
@@ -918,7 +931,7 @@
 (function() {
     // 配信用の軽量版(コメント・空白を除いたもの)。編集はjs/script.jsで行い、tools/build.shで作り直す(2026-10-02)。
     // ?v=はバージョン(.title-versionの末尾3桁)と同じ番号にし、更新のたびに上げる(古いものがキャッシュに残らないように)
-    var SCRIPT_URL = 'js/script.min.js?v=1017';
+    var SCRIPT_URL = 'js/script.min.js?v=1018';
     var bar = document.getElementById('nowLoadingBar');
     var percentEl = document.getElementById('nowLoadingPercent');
     var settled = false; // フォールバック(タイムアウト)と正常読み込みの、どちらか一方だけが実行されるようにするためのフラグ
