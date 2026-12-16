@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="css/style.min.css?v=10113"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
+    <link rel="stylesheet" href="css/style.min.css?v=10114"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
 
     <!-- 技名ポップ用の8bit風フォント(Press Start 2P、SIL OFL。2026-10-03に手書き風Permanent Markerから変更)。
          ゲームに同梱し(assets/fonts/)、ネット環境に左右されず表示する。canvasで使うため先読みしておく -->
@@ -51,6 +51,7 @@
     <div class="sk-row"><span>OPTION</span><span class="sk-keys"><kbd>O</kbd></span></div>
     <div class="sk-row"><span>SKIP</span><span class="sk-keys"><kbd>S</kbd> or <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd>+<kbd>Enter</kbd></span></div>
     <div class="sk-row"><span>閉じる / いいえ</span><span class="sk-keys"><kbd>Esc</kbd></span></div>
+    <div class="sk-row"><span>パッド: 決定 / Esc / HOW TO</span><span class="sk-keys">下 / 右 / 左・上ボタン</span></div>
     <div class="sk-head">☆DECK BUILD</div>
     <div class="sk-row"><span>カードを増やす</span><span class="sk-keys"><kbd>P</kbd> / <kbd>U</kbd> / <kbd>G</kbd></span></div>
     <div class="sk-row"><span>カードを減らす</span><span class="sk-keys"><kbd>Shift</kbd> + <kbd>P</kbd> / <kbd>U</kbd> / <kbd>G</kbd></span></div>
@@ -146,7 +147,7 @@
     <button id="optionBtn" class="text-btn" onclick="openOption()" disabled>OPTION</button>
     <button class="howto-btn howto-corner" onclick="openHowTo()">HOW<br>TO</button>
     <div class="title-copyright" onclick="event.stopPropagation(); openExtLinkConfirm()">©BORN MAGAZINE 2026</div> <!-- 2026-12-12: タップで公式サイト(外部)へ。確認ポップアップが出る -->
-    <div class="title-version">ver. 1.1.13</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
+    <div class="title-version">ver. 1.1.14</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
 </div>
 
 <!-- デッキ編成シーン: 21枚固定・内訳自由 -->
@@ -933,7 +934,7 @@
 (function() {
     // 配信用の軽量版(コメント・空白を除いたもの)。編集はjs/script.jsで行い、tools/build.shで作り直す(2026-10-02)。
     // ?v=はバージョン(.title-versionの末尾3桁)と同じ番号にし、更新のたびに上げる(古いものがキャッシュに残らないように)
-    var SCRIPT_URL = 'js/script.min.js?v=10113';
+    var SCRIPT_URL = 'js/script.min.js?v=10114';
     var bar = document.getElementById('nowLoadingBar');
     var percentEl = document.getElementById('nowLoadingPercent');
     var settled = false; // フォールバック(タイムアウト)と正常読み込みの、どちらか一方だけが実行されるようにするためのフラグ
